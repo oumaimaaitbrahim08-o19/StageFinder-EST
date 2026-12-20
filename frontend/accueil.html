@@ -1,0 +1,550 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil | StageFinder EST</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f7f1fa;
+            color: #351443;
+        }
+
+        /* NAVBAR */
+        header {
+            background: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(53, 20, 67, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: #6a288b;
+        }
+
+        .logo span {
+            color: #351443;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #4b3157;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #a855c7;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 11px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-outline {
+            color: #6a288b;
+            border: 1px solid #6a288b;
+            background: white;
+        }
+
+        .btn-primary {
+            background: #6a288b;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 570px;
+            padding: 80px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            background: linear-gradient(120deg, #f3e8f8, #ffffff);
+        }
+
+        .hero-content {
+            max-width: 590px;
+        }
+
+        .hero-label {
+            color: #6a288b;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 20px;
+            display: inline-block;
+            background: #eadcf1;
+            padding: 9px 15px;
+            border-radius: 20px;
+        }
+
+        .hero h1 {
+            font-size: 47px;
+            line-height: 1.25;
+            margin-bottom: 22px;
+            color: #351443;
+        }
+
+        .hero h1 span {
+            color: #88109a;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #75627d;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            width: 43%;
+            min-height: 310px;
+            background: linear-gradient(135deg, #6a288b, #a855c7);
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 35px rgba(106, 40, 139, 0.2);
+            padding: 30px;
+        }
+
+        .hero-image-content {
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .hero-image-content .emoji {
+            font-size: 75px;
+            margin-bottom: 15px;
+        }
+
+        .hero-image-content h3 {
+            color: #351443;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .hero-image-content p {
+            font-size: 14px;
+            margin: 0;
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 75px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            color: #351443;
+            margin-bottom: 12px;
+        }
+
+        .section-title p {
+            color: #75627d;
+            font-size: 16px;
+        }
+
+        /* ABOUT */
+        .about {
+            background: white;
+            text-align: center;
+        }
+
+        .about-text {
+            max-width: 850px;
+            margin: auto;
+            color: #75627d;
+            font-size: 17px;
+            line-height: 1.9;
+        }
+
+        /* STEPS */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .step-card {
+            background: white;
+            padding: 30px 25px;
+            border-radius: 13px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(53, 20, 67, 0.06);
+            transition: 0.3s;
+        }
+
+        .step-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(106, 40, 139, 0.12);
+        }
+
+        .step-icon {
+            width: 65px;
+            height: 65px;
+            background: #eadcf1;
+            color: #6a288b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin: 0 auto 20px;
+        }
+
+        .step-card h3 {
+            margin-bottom: 12px;
+            color: #351443;
+        }
+
+        .step-card p {
+            color: #75627d;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        /* CTA */
+        .cta {
+            background: linear-gradient(135deg, #6a288b, #88109a);
+            text-align: center;
+            color: white;
+        }
+
+        .cta h2 {
+            font-size: 31px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .cta .btn {
+            background: white;
+            color: #6a288b;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #351443;
+            color: white;
+            padding: 30px 8%;
+            text-align: center;
+        }
+
+        footer p {
+            color: #e4d5eb;
+            font-size: 14px;
+        }
+
+        /* MOBILE */
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 26px;
+            cursor: pointer;
+            color: #351443;
+        }
+
+        @media (max-width: 900px) {
+            header {
+                flex-wrap: wrap;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 20px 0;
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-buttons {
+                width: 100%;
+                display: none;
+                padding-bottom: 10px;
+            }
+
+            nav.active + .nav-buttons {
+                display: flex;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 55px;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-image {
+                width: 100%;
+                max-width: 500px;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .logo {
+                font-size: 19px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .section-title h2 {
+                font-size: 26px;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="logo">
+            StageFinder <span>EST</span>
+        </div>
+
+        <button class="menu-btn" id="menuBtn">☰</button>
+
+        <nav id="navbar">
+            <a href="#accueil">Accueil</a>
+            <a href="#apropos">À propos</a>
+            <a href="#fonctionnement">Comment ça marche</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-buttons">
+            <a href="login.html" class="btn btn-outline">Connexion</a>
+            <a href="inscription-choix.html" class="btn btn-primary">S'inscrire</a>
+        </div>
+    </header>
+
+    <!-- ACCUEIL -->
+    <main>
+        <section class="hero" id="accueil">
+
+            <div class="hero-content">
+                <span class="hero-label">Bienvenue sur StageFinder EST</span>
+
+                <h1>
+                    Trouvez votre prochain
+                    <span>stage</span> facilement !
+                </h1>
+
+                <p>
+                    StageFinder EST est une plateforme qui facilite
+                    la recherche de stages pour les étudiants et permet
+                    aux entreprises de publier leurs offres et de trouver
+                    des candidats.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="offre.html" class="btn btn-primary">
+                        Découvrir les offres
+                    </a>
+
+                    <a href="inscription-choix.html" class="btn btn-outline">
+                        Créer un compte
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <div class="hero-image-content">
+                    <div class="emoji">🎓</div>
+                    <h3>Votre avenir commence ici</h3>
+                    <p>Étudiants et entreprises, réunis sur une seule plateforme.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- A PROPOS -->
+        <section class="about" id="apropos">
+
+            <div class="section-title">
+                <h2>À propos de StageFinder EST</h2>
+                <p>Une plateforme pour faciliter la recherche de stages.</p>
+            </div>
+
+            <p class="about-text">
+                StageFinder EST est une plateforme web destinée à mettre
+                en relation les étudiants à la recherche de stages avec
+                les entreprises qui proposent des opportunités professionnelles.
+                Elle permet aux étudiants de consulter les offres et de déposer
+                leurs candidatures, tandis que les entreprises peuvent publier
+                et gérer leurs offres de stage.
+            </p>
+
+        </section>
+
+        <!-- COMMENT CA MARCHE -->
+        <section id="fonctionnement">
+
+            <div class="section-title">
+                <h2>Comment ça marche ?</h2>
+                <p>Trois étapes simples pour commencer.</p>
+            </div>
+
+            <div class="steps">
+
+                <div class="step-card">
+                    <div class="step-icon">👤</div>
+                    <h3>1. Créer un compte</h3>
+                    <p>
+                        Inscrivez-vous sur la plateforme en tant
+                        qu'étudiant ou entreprise.
+                    </p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-icon">🔎</div>
+                    <h3>2. Rechercher un stage</h3>
+                    <p>
+                        Consultez les offres disponibles et choisissez
+                        le stage qui correspond à votre domaine.
+                    </p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-icon">📩</div>
+                    <h3>3. Postuler</h3>
+                    <p>
+                        Envoyez votre candidature et suivez son évolution
+                        depuis votre espace personnel.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta" id="contact">
+
+            <h2>Prêt à trouver votre stage ?</h2>
+
+            <p>
+                Rejoignez StageFinder EST et commencez votre recherche
+                dès aujourd'hui.
+            </p>
+
+            <a href="inscription-choix.html" class="btn">
+                Commencer maintenant
+            </a>
+
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 StageFinder EST - Tous droits réservés.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const menuBtn = document.getElementById("menuBtn");
+        const navbar = document.getElementById("navbar");
+
+        menuBtn.addEventListener("click", function () {
+            navbar.classList.toggle("active");
+        });
+
+        // Fermer le menu après avoir cliqué sur un lien
+        const navLinks = document.querySelectorAll("#navbar a");
+
+        navLinks.forEach(function(link) {
+            link.addEventListener("click", function() {
+                navbar.classList.remove("active");
+            });
+        });
+    </script>
+
+</body>
+</html>

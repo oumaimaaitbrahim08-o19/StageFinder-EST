@@ -1,0 +1,985 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StageFinder EST | Offres de stage</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+:root {
+    --primary: #7254d8;
+    --primary-dark: #5c3bc3;
+    --light-purple: #eee9ff;
+    --purple-soft: #f7f5ff;
+    --dark: #30264b;
+    --text: #746d85;
+    --border: #e6e0f2;
+    --white: #ffffff;
+    --green: #20a779;
+    --orange: #f2a444;
+    --shadow: 0 8px 30px rgba(114,84,216,.09);
+}
+
+body {
+    background: var(--purple-soft);
+    color: var(--dark);
+}
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: linear-gradient(180deg, #7254d8, #5c3bc3);
+    color: white;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.logo span {
+    color: #e9ddff;
+}
+
+.sidebar a {
+    display: block;
+    text-decoration: none;
+    color: white;
+    padding: 13px 15px;
+    margin: 5px 0;
+    border-radius: 10px;
+    transition: .3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: rgba(255,255,255,.2);
+}
+
+.main {
+    margin-left: 250px;
+    padding: 30px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.topbar h2 {
+    color: var(--dark);
+}
+
+.student-label {
+    background: var(--light-purple);
+    color: var(--primary-dark);
+    padding: 10px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.hero {
+    background: linear-gradient(120deg, #7254d8, #9a83e8);
+    color: white;
+    padding: 35px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    box-shadow: var(--shadow);
+}
+
+.hero h1 {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    line-height: 1.7;
+    opacity: .95;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.stat-card p {
+    color: var(--text);
+    margin-bottom: 10px;
+}
+
+.stat-card h2 {
+    color: var(--primary);
+    font-size: 27px;
+}
+
+.filters {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    margin-bottom: 25px;
+}
+
+.filters h3 {
+    margin-bottom: 15px;
+}
+
+.filter-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 12px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    background: white;
+    color: var(--dark);
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(114,84,216,.1);
+}
+
+.offers-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 17px;
+    gap: 12px;
+}
+
+.offers-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.offer-card {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    transition: .25s;
+}
+
+.offer-card:hover {
+    transform: translateY(-4px);
+    border-color: #c5b5f5;
+}
+
+.offer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    gap: 10px;
+}
+
+.company {
+    color: var(--primary-dark);
+    font-weight: bold;
+}
+
+.status {
+    background: #e8f8f1;
+    color: var(--green);
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.offer-card h3 {
+    margin-bottom: 13px;
+    font-size: 19px;
+}
+
+.offer-info {
+    color: var(--text);
+    line-height: 1.9;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.tag {
+    display: inline-block;
+    background: var(--light-purple);
+    color: var(--primary-dark);
+    padding: 6px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+    margin: 3px;
+}
+
+.card-buttons {
+    display: flex;
+    gap: 9px;
+    margin-top: 18px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    padding: 11px 15px;
+    border-radius: 9px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.primary-btn {
+    background: var(--primary);
+    color: white;
+}
+
+.primary-btn:hover {
+    background: var(--primary-dark);
+}
+
+.secondary-btn {
+    background: var(--light-purple);
+    color: var(--primary-dark);
+}
+
+.secondary-btn:hover {
+    background: #e1d8ff;
+}
+
+.favorite-btn {
+    background: #fff0f4;
+    color: #d84b76;
+}
+
+.empty, .loading, .error {
+    background: white;
+    padding: 35px;
+    border-radius: 14px;
+    text-align: center;
+    color: var(--text);
+    grid-column: 1 / -1;
+}
+
+.error {
+    color: #c03950;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(31,22,54,.55);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px;
+    border-radius: 17px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.close-btn {
+    background: #f2eff9;
+    color: var(--dark);
+    font-size: 18px;
+}
+
+.modal-content p {
+    line-height: 1.8;
+    color: var(--text);
+    margin-bottom: 12px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.form-note {
+    background: var(--purple-soft);
+    color: var(--primary-dark);
+    padding: 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    margin-bottom: 16px;
+    line-height: 1.6;
+}
+
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--primary-dark);
+    color: white;
+    padding: 14px 20px;
+    border-radius: 10px;
+    display: none;
+    z-index: 2000;
+}
+
+@media(max-width: 1000px) {
+    .filter-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .offers-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 700px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 12px;
+    }
+
+    .logo {
+        margin-bottom: 8px;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        padding: 9px;
+        font-size: 13px;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 16px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-row {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 24px;
+    }
+
+    .hero h1 {
+        font-size: 23px;
+    }
+
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">StageFinder <span>EST</span></div>
+
+    <a href="accueil.html">⌂ Accueil</a>
+    <a href="offre.html" class="active">▣ Offres de stage</a>
+    <a href="espace-etudiant.html#candidatures">▤ Mes candidatures</a>
+    <a href="espace-etudiant.html">♙ Mon espace</a>
+</aside>
+
+<main class="main">
+
+    <div class="topbar">
+        <h2>Offres de stage</h2>
+        <div class="student-label">Espace étudiant</div>
+    </div>
+
+    <section class="hero">
+        <h1>Trouvez votre prochain stage !</h1>
+        <p>
+            Découvrez les opportunités de stage proposées par les entreprises
+            et déposez votre candidature directement sur StageFinder EST.
+        </p>
+    </section>
+
+    <section class="stats">
+        <div class="stat-card">
+            <p>Offres disponibles</p>
+            <h2 id="totalOffers">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Entreprises</p>
+            <h2 id="totalCompanies">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Mes favoris</p>
+            <h2 id="totalFavorites">0</h2>
+        </div>
+    </section>
+
+    <section class="filters">
+        <h3>Rechercher une offre</h3>
+
+        <div class="filter-row">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Rechercher un stage, une entreprise..."
+            >
+
+            <select id="domainFilter">
+                <option value="">Tous les domaines</option>
+            </select>
+
+            <select id="cityFilter">
+                <option value="">Toutes les villes</option>
+            </select>
+
+            <select id="typeFilter">
+                <option value="">Tous les types</option>
+                <option value="initiation">Initiation</option>
+                <option value="application">Application</option>
+                <option value="technique">Technique</option>
+                <option value="pfe">PFE</option>
+            </select>
+        </div>
+    </section>
+
+    <div class="offers-header">
+        <h3>Les offres disponibles</h3>
+        <button class="secondary-btn" onclick="resetFilters()">
+            Réinitialiser
+        </button>
+    </div>
+
+    <section class="offers-grid" id="offersContainer">
+        <div class="loading">Chargement des offres...</div>
+    </section>
+
+</main>
+
+<!-- Modal détails -->
+<div class="modal" id="detailsModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Détails de l'offre</h2>
+            <button class="close-btn" onclick="closeModal('detailsModal')">✕</button>
+        </div>
+
+        <div id="detailsContent"></div>
+    </div>
+</div>
+
+<!-- Modal candidature -->
+<div class="modal" id="applicationModal">
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Déposer une candidature</h2>
+            <button class="close-btn" onclick="closeModal('applicationModal')">✕</button>
+        </div>
+
+        <div id="selectedOfferName" class="form-note"></div>
+
+        <form id="applicationForm">
+
+            <input type="hidden" id="applicationOfferId" name="id_offre">
+
+            <div class="form-group">
+                <label for="nom">Nom</label>
+                <input type="text" id="nom" placeholder="Votre nom..." name="nom" required>
+            </div>
+
+            <div class="form-group">
+                <label for="prenom">Prénom</label>
+                <input type="text" id="prenom" name="prenom" placeholder="Votre prenom..." required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Adresse e-mail</label>
+                <input type="email" id="email" name="email" placeholder="contact@gmail..." required>
+            </div>
+
+            <div class="form-group">
+                <label for="telephone">Téléphone</label>
+                <input type="tel" id="telephone" name="telephone" placeholder="070000000" required>
+            </div>
+
+            <div class="form-group">
+                <label for="cv">CV (PDF)</label>
+                <input type="file" id="cv" name="cv" accept=".pdf,application/pdf" required>
+            </div>
+
+            <div class="form-group">
+                <label for="lettre_motivation">Lettre de motivation (PDF)</label>
+                <input
+                    type="file"
+                    id="lettre_motivation"
+                    name="lettre_motivation"
+                    accept=".pdf,application/pdf"
+                    required
+                >
+            </div>
+
+            <div class="form-note">
+                Les documents doivent être au format PDF.
+            </div>
+
+            <button type="submit" class="primary-btn" id="submitApplication">
+                Envoyer ma candidature
+            </button>
+
+        </form>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API_BASE = "http://127.0.0.1:5000";
+
+let allOffers = [];
+let filteredOffers = [];
+
+let favorites = JSON.parse(
+    localStorage.getItem("stagefinderFavorites") || "[]"
+);
+
+let currentOffer = null;
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+function showToast(message) {
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.style.display = "block";
+
+    setTimeout(() => {
+        toast.style.display = "none";
+    }, 3000);
+}
+
+function normalizeOffer(item) {
+    return {
+        id: item.id,
+        company: item.entreprise || "Entreprise",
+        title: item.titre || "Offre de stage",
+        domain: item.domaine || "Non précisé",
+        city: item.ville || "Non précisée",
+        duration: item.duree || "Non précisée",
+        type: item.type_stage || "Non précisé",
+        description: item.description || "Aucune description disponible.",
+        skills: (item.competences || "")
+            .split(/[,;]+/)
+            .map(skill => skill.trim())
+            .filter(Boolean),
+        date: item.date_creation || "",
+        deadline: item.date_limite || "",
+        places: item.places ?? 1
+    };
+}
+
+async function loadOffers() {
+    const container = document.getElementById("offersContainer");
+
+    container.innerHTML = '<div class="loading">Chargement des offres...</div>';
+
+    try {
+        const response = await fetch(`${API_BASE}/api/offres`);
+
+        if (!response.ok) {
+            throw new Error("Erreur serveur");
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data)) {
+            throw new Error("Format des données incorrect");
+        }
+
+        allOffers = data.map(normalizeOffer);
+        filteredOffers = [...allOffers];
+
+        fillFilters();
+        updateStats();
+        displayOffers();
+
+    } catch (error) {
+        console.error(error);
+
+        container.innerHTML = `
+            <div class="error">
+                Impossible de charger les offres.<br><br>
+                Vérifiez que le serveur Flask est démarré sur le port 5000.
+                <br><br>
+                <button class="primary-btn" onclick="loadOffers()">
+                    Réessayer
+                </button>
+            </div>
+        `;
+    }
+}
+
+function fillFilters() {
+    const domains = [...new Set(
+        allOffers.map(offer => offer.domain).filter(Boolean)
+    )];
+
+    const cities = [...new Set(
+        allOffers.map(offer => offer.city).filter(Boolean)
+    )];
+
+    const domainSelect = document.getElementById("domainFilter");
+    const citySelect = document.getElementById("cityFilter");
+
+    domainSelect.innerHTML = '<option value="">Tous les domaines</option>';
+    citySelect.innerHTML = '<option value="">Toutes les villes</option>';
+
+    domains.forEach(domain => {
+        domainSelect.innerHTML += `
+            <option value="${escapeHTML(domain)}">${escapeHTML(domain)}</option>
+        `;
+    });
+
+    cities.forEach(city => {
+        citySelect.innerHTML += `
+            <option value="${escapeHTML(city)}">${escapeHTML(city)}</option>
+        `;
+    });
+}
+
+function updateStats() {
+    const companies = new Set(allOffers.map(offer => offer.company));
+
+    document.getElementById("totalOffers").textContent = allOffers.length;
+    document.getElementById("totalCompanies").textContent = companies.size;
+    document.getElementById("totalFavorites").textContent = favorites.length;
+}
+
+function displayOffers() {
+    const container = document.getElementById("offersContainer");
+
+    if (filteredOffers.length === 0) {
+        container.innerHTML = `
+            <div class="empty">
+                Aucune offre ne correspond à votre recherche.
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = filteredOffers.map(offer => {
+        const isFavorite = favorites.includes(offer.id);
+
+        return `
+            <article class="offer-card">
+
+                <div class="offer-top">
+                    <span class="company">${escapeHTML(offer.company)}</span>
+                    <span class="status">Active</span>
+                </div>
+
+                <h3>${escapeHTML(offer.title)}</h3>
+
+                <div class="offer-info">
+                    📍 ${escapeHTML(offer.city)}<br>
+                    📚 ${escapeHTML(offer.domain)}<br>
+                    ⏳ ${escapeHTML(offer.duration)}<br>
+                    🎓 ${escapeHTML(offer.type)}
+                </div>
+
+                <div>
+                    ${offer.skills.slice(0, 4).map(skill =>
+                        `<span class="tag">${escapeHTML(skill)}</span>`
+                    ).join("")}
+                </div>
+
+                <div class="card-buttons">
+                    <button
+                        class="primary-btn"
+                        onclick="showDetails(${Number(offer.id)})">
+                        Détails
+                    </button>
+
+                    <button
+                        class="secondary-btn"
+                        onclick="goToCandidature(${Number(offer.id)})">
+                        Postuler
+                    </button>
+
+                    <button
+                        class="favorite-btn"
+                        onclick="toggleFavorite(${Number(offer.id)})">
+                        ${isFavorite ? "♥" : "♡"}
+                    </button>
+                </div>
+
+            </article>
+        `;
+    }).join("");
+}
+
+function applyFilters() {
+    const search = document.getElementById("searchInput")
+        .value.toLowerCase().trim();
+
+    const domain = document.getElementById("domainFilter").value;
+    const city = document.getElementById("cityFilter").value;
+    const type = document.getElementById("typeFilter").value.toLowerCase();
+
+    filteredOffers = allOffers.filter(offer => {
+        const text = [
+            offer.title,
+            offer.company,
+            offer.domain,
+            offer.city,
+            offer.description
+        ].join(" ").toLowerCase();
+
+        const matchesSearch = text.includes(search);
+        const matchesDomain = !domain || offer.domain === domain;
+        const matchesCity = !city || offer.city === city;
+        const matchesType = !type || offer.type.toLowerCase().includes(type);
+
+        return matchesSearch && matchesDomain && matchesCity && matchesType;
+    });
+
+    displayOffers();
+}
+
+function resetFilters() {
+    document.getElementById("searchInput").value = "";
+    document.getElementById("domainFilter").value = "";
+    document.getElementById("cityFilter").value = "";
+    document.getElementById("typeFilter").value = "";
+
+    filteredOffers = [...allOffers];
+    displayOffers();
+}
+
+function toggleFavorite(id) {
+    if (favorites.includes(id)) {
+        favorites = favorites.filter(item => item !== id);
+        showToast("Supprimé des favoris");
+    } else {
+        favorites.push(id);
+        showToast("Ajouté aux favoris");
+    }
+
+    localStorage.setItem(
+        "stagefinderFavorites",
+        JSON.stringify(favorites)
+    );
+
+    updateStats();
+    displayOffers();
+}
+
+function showDetails(id) {
+    const offer = allOffers.find(item => item.id === id);
+
+    if (!offer) return;
+
+    const skills = offer.skills.length
+        ? offer.skills.map(skill =>
+            `<span class="tag">${escapeHTML(skill)}</span>`
+          ).join("")
+        : "Non précisées";
+
+    document.getElementById("detailsContent").innerHTML = `
+        <h2>${escapeHTML(offer.title)}</h2>
+
+        <p><strong>Entreprise :</strong> ${escapeHTML(offer.company)}</p>
+        <p><strong>Domaine :</strong> ${escapeHTML(offer.domain)}</p>
+        <p><strong>Ville :</strong> ${escapeHTML(offer.city)}</p>
+        <p><strong>Durée :</strong> ${escapeHTML(offer.duration)}</p>
+        <p><strong>Type :</strong> ${escapeHTML(offer.type)}</p>
+        <p><strong>Places :</strong> ${escapeHTML(offer.places)}</p>
+        <p><strong>Date limite :</strong> ${escapeHTML(offer.deadline || "Non précisée")}</p>
+
+        <hr style="margin:18px 0;border:0;border-top:1px solid #e6e0f2;">
+
+        <h3>Description</h3>
+        <p>${escapeHTML(offer.description)}</p>
+
+        <h3>Compétences demandées</h3>
+        <div>${skills}</div>
+
+        <br>
+
+        <button class="primary-btn" onclick="goToCandidature(${Number(offer.id)})">
+            Postuler à cette offre
+        </button>
+    `;
+
+    document.getElementById("detailsModal").style.display = "flex";
+}
+
+function goToCandidature(id) {
+    const offer = allOffers.find(item => Number(item.id) === Number(id));
+
+    if (!offer) {
+        showToast("Offre introuvable.");
+        return;
+    }
+
+    currentOffer = offer;
+
+    // Enregistrer le véritable ID de l'offre
+    document.getElementById("applicationOfferId").value = offer.id;
+
+    document.getElementById("selectedOfferName").textContent =
+        "Vous postulez à : " + offer.title + " - " + offer.company;
+
+    closeModal("detailsModal");
+
+    document.getElementById("applicationModal").style.display = "flex";
+}
+
+function closeModal(id) {
+    document.getElementById(id).style.display = "none";
+}
+
+document.getElementById("searchInput").addEventListener("input", applyFilters);
+document.getElementById("domainFilter").addEventListener("change", applyFilters);
+document.getElementById("cityFilter").addEventListener("change", applyFilters);
+document.getElementById("typeFilter").addEventListener("change", applyFilters);
+
+document.getElementById("applicationForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const form = event.target;
+
+    // Vérifier l'offre sélectionnée
+    if (!currentOffer || !currentOffer.id) {
+        showToast("Veuillez sélectionner une offre.");
+        return;
+    }
+
+    const cv = document.getElementById("cv").files[0];
+    const lettre = document.getElementById("lettre_motivation").files[0];
+
+    // Vérifier les documents
+    if (!cv || !lettre) {
+        showToast("Veuillez sélectionner les deux documents PDF.");
+        return;
+    }
+
+    if (!cv.name.toLowerCase().endsWith(".pdf") ||
+        !lettre.name.toLowerCase().endsWith(".pdf")) {
+        showToast("Les documents doivent être au format PDF.");
+        return;
+    }
+
+    const formData = new FormData(form);
+
+    // Envoyer le véritable ID de l'offre
+    formData.set("id_offre", currentOffer.id);
+
+    const submitButton = document.getElementById("submitApplication");
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Envoi en cours...";
+
+    try {
+        const response = await fetch(`${API_BASE}/candidatures`, {
+            method: "POST",
+            body: formData
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Erreur lors de l'envoi.");
+        }
+
+        showToast(result.message || "Candidature envoyée avec succès !");
+
+        form.reset();
+        currentOffer = null;
+        closeModal("applicationModal");
+
+    } catch (error) {
+        console.error(error);
+        showToast(error.message || "Impossible d'envoyer la candidature.");
+
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Envoyer ma candidature";
+    }
+});
+
+window.addEventListener("click", function(event) {
+    if (event.target.classList.contains("modal")) {
+        event.target.style.display = "none";
+    }
+});
+
+updateStats();
+loadOffers();
+</script>
+
+</body>
+</html>
+ 

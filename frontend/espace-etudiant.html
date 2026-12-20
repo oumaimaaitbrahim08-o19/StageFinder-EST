@@ -1,0 +1,744 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espace Étudiant | StageFinder EST</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f7f1fa;
+    color: #351443;
+}
+
+/* SIDEBAR */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 250px;
+    height: 100vh;
+    background: #351443;
+    padding: 28px 18px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 45px;
+    padding-left: 10px;
+}
+
+.logo span {
+    color: #d8a8eb;
+}
+
+.menu-title {
+    color: #c5a6d2;
+    font-size: 12px;
+    margin: 10px 10px 15px;
+    text-transform: uppercase;
+}
+
+.sidebar a {
+    display: block;
+    color: #eadcf1;
+    text-decoration: none;
+    padding: 14px 12px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #6a288b;
+    color: white;
+}
+
+.logout {
+    margin-top: auto;
+}
+
+/* MAIN */
+.main {
+    margin-left: 250px;
+    padding: 30px 35px;
+}
+
+/* TOPBAR */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    gap: 15px;
+}
+
+.topbar h1 {
+    font-size: 25px;
+    color: #351443;
+}
+
+.topbar p {
+    color: #8b7892;
+    font-size: 14px;
+    margin-top: 7px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    padding: 10px 15px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(53,20,67,.06);
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #eadcf1;
+    color: #6a288b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+.profile small {
+    display: block;
+    color: #8b7892;
+    margin-top: 4px;
+}
+
+/* WELCOME */
+.welcome {
+    background: linear-gradient(120deg, #6a288b, #88109a);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+.welcome h2 {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    color: #f0e3f5;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+/* STATISTICS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(53,20,67,.05);
+}
+
+.stat-icon {
+    width: 43px;
+    height: 43px;
+    background: #eadcf1;
+    color: #6a288b;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.stat-card h3 {
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.stat-card p {
+    color: #8b7892;
+    font-size: 13px;
+}
+
+/* SECTION */
+.section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(53,20,67,.05);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    gap: 10px;
+}
+
+.section-header h2 {
+    font-size: 19px;
+}
+
+.section-header a {
+    color: #6a288b;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* APPLICATIONS */
+.application {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px 0;
+    border-bottom: 1px solid #eee5f2;
+}
+
+.application:last-child {
+    border-bottom: none;
+}
+
+.application-info h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.application-info p {
+    color: #8b7892;
+    font-size: 13px;
+}
+
+.status {
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.pending {
+    background: #fff3d6;
+    color: #a66b00;
+}
+
+.accepted {
+    background: #d9f5e5;
+    color: #167442;
+}
+
+.refused {
+    background: #fde2e2;
+    color: #b42318;
+}
+
+.empty {
+    text-align: center;
+    padding: 30px 10px;
+    color: #8b7892;
+    font-size: 14px;
+}
+
+/* QUICK ACTIONS */
+.actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.action-card {
+    border: 1px solid #eadcf1;
+    border-radius: 12px;
+    padding: 22px;
+    text-decoration: none;
+    color: #351443;
+    transition: .3s;
+}
+
+.action-card:hover {
+    border-color: #6a288b;
+    transform: translateY(-4px);
+    box-shadow: 0 5px 15px rgba(106,40,139,.08);
+}
+
+.action-card .icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.action-card h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.action-card p {
+    font-size: 13px;
+    color: #8b7892;
+    line-height: 1.6;
+}
+
+/* PROFILE */
+.profile-form {
+    display: none;
+    margin-top: 20px;
+}
+
+.profile-form input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    border: 1px solid #dfd0e7;
+    border-radius: 7px;
+    outline: none;
+}
+
+.profile-form input:focus {
+    border-color: #6a288b;
+}
+
+.btn {
+    background: #6a288b;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #351443;
+}
+
+.menu-btn {
+    display: none;
+    background: #6a288b;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 7px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: .3s;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 22px;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+}
+
+@media(max-width: 600px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .actions {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+    }
+
+    .welcome h2 {
+        font-size: 20px;
+    }
+
+    .application {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
+    <div class="logo">
+        StageFinder <span>EST</span>
+    </div>
+
+    <p class="menu-title">Menu principal</p>
+
+    <a href="#dashboard" class="active">🏠 Tableau de bord</a>
+    <a href="offre.html">🔎 Consulter les offres</a>
+    <a href="#candidatures">📩 Mes candidatures</a>
+    <a href="#profil">👤 Mon profil</a>
+
+    <a href="accueil.html" class="logout" id="logout">
+        ↪ Déconnexion
+    </a>
+
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+
+        <div style="display:flex;align-items:center;gap:15px;">
+            <button class="menu-btn" id="menuBtn">☰</button>
+
+            <div>
+                <h1>Tableau de bord</h1>
+                <p>Bienvenue dans votre espace étudiant.</p>
+            </div>
+        </div>
+
+        <div class="profile">
+            <div class="avatar" id="avatar">E</div>
+            <div>
+                <strong id="studentName">Étudiant</strong>
+                <small>Compte étudiant</small>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- WELCOME -->
+    <section class="welcome" id="dashboard">
+
+        <h2>Bienvenue sur StageFinder EST ! 🎓</h2>
+
+        <p>
+            Trouvez le stage qui correspond à votre formation,
+            envoyez vos candidatures et suivez leur évolution
+            depuis votre espace personnel.
+        </p>
+
+    </section>
+
+    <!-- STATISTICS -->
+    <div class="stats">
+
+        <div class="stat-card">
+            <div class="stat-icon">🔎</div>
+            <h3>Offres</h3>
+            <p>Consulter les opportunités de stage</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📩</div>
+            <h3>Mes candidatures</h3>
+            <p>Retrouver vos demandes de stage</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📊</div>
+            <h3>Suivi</h3>
+            <p>Consulter les réponses des entreprises</p>
+        </div>
+
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <section class="section">
+
+        <div class="section-header">
+            <h2>Que souhaitez-vous faire ?</h2>
+        </div>
+
+        <div class="actions">
+
+            <a href="offre.html" class="action-card">
+                <div class="icon">🔍</div>
+                <h3>Consulter les offres</h3>
+                <p>Découvrez les offres de stage disponibles.</p>
+            </a>
+
+            <a href="offre.html" class="action-card">
+                <div class="icon">📝</div>
+                <h3>Déposer une candidature</h3>
+                <p>Remplissez le formulaire et ajoutez votre CV.</p>
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- APPLICATIONS -->
+    <section class="section" id="candidatures">
+
+        <div class="section-header">
+            <h2>Mes candidatures récentes</h2>
+            <a href="offre.html">Déposer une candidature</a>
+        </div>
+
+        <div class="empty" id="applicationsEmpty">
+    📂 Vous n'avez pas encore de candidature à afficher.
+        </div>
+
+    <!-- Liste des candidatures -->
+        <div id="applicationsList"></div>
+
+    </section>
+
+    <!-- PROFILE -->
+    <section class="section" id="profil">
+
+        <div class="section-header">
+            <h2>Mon profil</h2>
+            <button class="btn" id="editProfile">Modifier</button>
+        </div>
+
+        <p style="color:#8b7892;font-size:14px;line-height:1.8;">
+            Consultez et modifiez vos informations personnelles.
+        </p>
+
+        <div class="profile-form" id="profileForm">
+
+            <label>Nom complet</label>
+            <input type="text" id="nameInput" placeholder="Votre nom complet">
+
+            <label>Adresse e-mail</label>
+            <input type="email" id="emailInput" placeholder="Votre adresse e-mail">
+
+            <button class="btn" id="saveProfile">Enregistrer</button>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<script>
+
+// Menu mobile
+const menuBtn = document.getElementById("menuBtn");
+const sidebar = document.getElementById("sidebar");
+
+menuBtn.addEventListener("click", function() {
+    sidebar.classList.toggle("open");
+});
+
+// Afficher les informations sauvegardées
+const student = JSON.parse(localStorage.getItem("sfStudent") || "null");
+
+if (student) {
+    const name = student.name || student.nom || "Étudiant";
+    const email = student.email || "";
+
+    document.getElementById("studentName").textContent = name;
+    document.getElementById("avatar").textContent =
+        name.charAt(0).toUpperCase();
+
+    document.getElementById("nameInput").value = name;
+    document.getElementById("emailInput").value = email;
+}
+
+// Modifier le profil
+const editProfile = document.getElementById("editProfile");
+const profileForm = document.getElementById("profileForm");
+
+editProfile.addEventListener("click", function() {
+
+    if (profileForm.style.display === "block") {
+        profileForm.style.display = "none";
+    } else {
+        profileForm.style.display = "block";
+    }
+
+});
+
+// Enregistrer le profil localement
+document.getElementById("saveProfile").addEventListener("click", function() {
+
+    const name = document.getElementById("nameInput").value.trim();
+    const email = document.getElementById("emailInput").value.trim();
+
+    if (!name || !email) {
+        alert("Veuillez remplir tous les champs.");
+        return;
+    }
+
+    const studentData = {
+        name: name,
+        email: email
+    };
+
+    localStorage.setItem("sfStudent", JSON.stringify(studentData));
+
+    document.getElementById("studentName").textContent = name;
+    document.getElementById("avatar").textContent =
+        name.charAt(0).toUpperCase();
+
+    alert("Profil modifié localement.");
+    profileForm.style.display = "none";
+
+});
+
+// Charger les candidatures de l'étudiant
+async function chargerCandidatures() {
+
+    const applicationsEmpty =
+        document.getElementById("applicationsEmpty");
+
+    const applicationsList =
+        document.getElementById("applicationsList");
+
+    const studentData = JSON.parse(
+        localStorage.getItem("sfStudent") || "null"
+    );
+
+    if (!studentData || !studentData.email) {
+        applicationsEmpty.textContent =
+            "Veuillez vous connecter pour consulter vos candidatures.";
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `http://127.0.0.1:5000/api/etudiants/candidatures?email=${encodeURIComponent(studentData.email)}`
+        );
+
+        const candidatures = await response.json();
+
+        if (!response.ok) {
+            throw new Error(candidatures.message || "Erreur de chargement.");
+        }
+
+        if (candidatures.length === 0) {
+            applicationsEmpty.style.display = "block";
+            applicationsList.innerHTML = "";
+            return;
+        }
+
+        applicationsEmpty.style.display = "none";
+        applicationsList.innerHTML = "";
+
+        
+candidatures.forEach(function(candidature) {
+
+    let couleur = "#d69e2e";
+
+    if (candidature.statut === "Acceptée") {
+        couleur = "#269b65";
+    } else if (candidature.statut === "Refusée") {
+        couleur = "#dc5555";
+    }
+
+    const carte = document.createElement("div");
+
+    carte.style.cssText = `
+        background: white;
+        padding: 20px;
+        margin-top: 15px;
+        border-radius: 12px;
+        border: 1px solid #eadff0;
+        box-shadow: 0 3px 10px rgba(80, 40, 90, 0.06);
+    `;
+
+    const titre = document.createElement("h3");
+    titre.textContent = candidature.titre_offre || "Offre de stage";
+
+    const entreprise = document.createElement("p");
+    entreprise.textContent =
+        "Entreprise : " + (candidature.entreprise || "Non précisée");
+
+    entreprise.style.marginTop = "8px";
+
+    const statut = document.createElement("p");
+    statut.textContent = "Statut : " + candidature.statut;
+    statut.style.cssText = `
+        color: ${couleur};
+        font-weight: bold;
+        margin-top: 10px;
+    `;
+
+    const bouton = document.createElement("button");
+    bouton.textContent = "Voir ma candidature";
+
+    bouton.style.cssText = `
+        background: #6a288b;
+        color: white;
+        border: none;
+        padding: 10px 16px;
+        border-radius: 7px;
+        cursor: pointer;
+        margin-top: 15px;
+    `;
+
+   bouton.addEventListener("click", function() {
+    window.location.href = "offre.html";
+    });
+
+    carte.appendChild(titre);
+    carte.appendChild(entreprise);
+    carte.appendChild(statut);
+    carte.appendChild(bouton);
+
+    applicationsList.appendChild(carte);
+
+});
+
+
+    } catch (error) {
+
+        console.error("Erreur candidatures :", error);
+
+        applicationsEmpty.style.display = "block";
+        applicationsEmpty.textContent =
+            "Impossible de charger vos candidatures. Vérifiez que le serveur est démarré.";
+
+    }
+}
+
+// Déconnexion
+document.getElementById("logout").addEventListener("click", function() {
+    localStorage.removeItem("sfStudent");
+});
+
+// Lancer le chargement
+chargerCandidatures();
+
+</script>
+</body>
+</html>

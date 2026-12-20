@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espace Entreprise | StageFinder EST</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f6fc;
+    color: #26344a;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    background: #173b70;
+    color: white;
+    padding: 25px 15px;
+    position: fixed;
+    height: 100vh;
+    left: 0;
+    top: 0;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.company-mini {
+    text-align: center;
+    padding: 15px 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    margin-bottom: 25px;
+}
+
+.company-mini .avatar {
+    width: 55px;
+    height: 55px;
+    background: white;
+    color: #173b70;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto auto 10px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.company-mini h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.company-mini p {
+    font-size: 12px;
+    color: #c8d7ed;
+    overflow-wrap: anywhere;
+}
+
+.menu button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 8px;
+    border: none;
+    background: transparent;
+    color: white;
+    text-align: left;
+    font-size: 14px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.menu button:hover,
+.menu button.active {
+    background: #28558f;
+}
+
+.logout {
+    position: absolute;
+    bottom: 25px;
+    left: 15px;
+    width: calc(100% - 30px);
+    padding: 13px;
+    background: #d9534f;
+    border: none;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    padding: 30px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.topbar h1 {
+    color: #173b70;
+    font-size: 25px;
+}
+
+.topbar p {
+    color: #888;
+    margin-top: 6px;
+    font-size: 14px;
+}
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+/* STATS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.stat-card p {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.stat-card h2 {
+    color: #173b70;
+    font-size: 27px;
+}
+
+/* CARDS */
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+    margin-bottom: 25px;
+}
+
+.card h2 {
+    color: #173b70;
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.welcome {
+    background: linear-gradient(120deg, #173b70, #3975b9);
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #e3edfa;
+}
+
+/* BUTTONS */
+
+.btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.primary {
+    background: #173b70;
+    color: white;
+}
+
+.primary:hover {
+    background: #28558f;
+}
+
+.danger {
+    background: #ffe5e5;
+    color: #c62828;
+}
+
+.success {
+    background: #e4f6e9;
+    color: #218838;
+}
+
+.warning {
+    background: #fff1d6;
+    color: #a66a00;
+}
+
+.secondary {
+    background: #edf1f7;
+    color: #34445b;
+}
+
+/* TABLE */
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th, td {
+    padding: 15px 12px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+th {
+    background: #f6f8fc;
+    color: #173b70;
+}
+
+td button {
+    margin: 3px;
+}
+
+/* FORM */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full {
+    grid-column: 1 / 3;
+}
+
+label {
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input, select, textarea {
+    padding: 12px;
+    border: 1px solid #dce2ec;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+    width: 100%;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #3975b9;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.form-actions {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+/* PROFILE */
+
+.profile-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.info-item {
+    padding: 15px;
+    background: #f6f8fc;
+    border-radius: 8px;
+}
+
+.info-item small {
+    color: #888;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.info-item strong {
+    overflow-wrap: anywhere;
+    font-size: 14px;
+}
+
+/* STATUS */
+
+.badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.badge.pending {
+    background: #fff1d6;
+    color: #a66a00;
+}
+
+.badge.accepted {
+    background: #e4f6e9;
+    color: #218838;
+}
+
+.badge.refused {
+    background: #ffe5e5;
+    color: #c62828;
+}
+
+.empty {
+    text-align: center;
+    padding: 35px;
+    color: #888;
+    background: #f8f9fc;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+#notification {
+    display: none;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+@media(max-width: 1000px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 700px) {
+    .sidebar {
+        width: 200px;
+    }
+
+    .main {
+        margin-left: 200px;
+        width: calc(100% - 200px);
+        padding: 18px;
+    }
+
+    .form-grid,
+    .profile-info {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+}
+
+@media(max-width: 520px) {
+    .sidebar {
+        width: 65px;
+        padding: 15px 5px;
+    }
+
+    .logo {
+        font-size: 12px;
+        writing-mode: vertical-rl;
+        margin: auto auto 25px;
+    }
+
+    .company-mini h3,
+    .company-mini p {
+        display: none;
+    }
+
+    .company-mini {
+        padding: 5px 0;
+    }
+
+    .company-mini .avatar {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+
+    .menu button {
+        font-size: 0;
+        text-align: center;
+        padding: 13px 3px;
+    }
+
+    .logout {
+        left: 5px;
+        width: 55px;
+        font-size: 0;
+    }
+
+    .logout::after {
+        content: "↪";
+        font-size: 20px;
+    }
+
+    .main {
+        margin-left: 65px;
+        width: calc(100% - 65px);
+        padding: 12px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar h1 {
+        font-size: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">StageFinder EST</div>
+
+        <div class="company-mini">
+
+            <div class="avatar" id="companyAvatar">E</div>
+
+            <h3 id="sidebarCompany">Entreprise</h3>
+
+            <p id="sidebarEmail">Email</p>
+
+        </div>
+
+        <div class="menu">
+
+            <button class="active" onclick="showPage('dashboard',this)">
+                🏠 Dashboard
+            </button>
+
+            <button onclick="showPage('offers',this)">
+                📋 Mes offres
+            </button>
+
+            <button onclick="showPage('addOffer',this)">
+                ➕ Ajouter une offre
+            </button>
+
+            <button onclick="showPage('applications',this)">
+                👥 Candidatures reçues
+            </button>
+
+            <button onclick="showPage('profile',this)">
+                🏢 Mon entreprise
+            </button>
+
+        </div>
+
+        <button class="logout" onclick="logout()">
+            Déconnexion
+        </button>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <div class="topbar">
+
+            <div>
+                <h1 id="pageTitle">Dashboard</h1>
+                <p>Bienvenue dans votre espace professionnel.</p>
+            </div>
+
+        </div>
+
+        <div id="notification"></div>
+
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboard" class="section active">
+
+            <div class="welcome">
+
+                <h2>Bienvenue, <span id="welcomeName"></span> 👋</h2>
+
+                <p>
+                    Gérez vos offres de stage, consultez les candidatures
+                    et suivez vos recrutements depuis votre espace entreprise.
+                </p>
+
+            </div>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <p>Total des offres</p>
+                    <h2 id="totalOffers">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Offres actives</p>
+                    <h2 id="activeOffers">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Candidatures reçues</p>
+                    <h2 id="totalApplications">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Candidatures en attente</p>
+                    <h2 id="pendingApplications">0</h2>
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <h2>Informations rapides</h2>
+
+                <div id="dashboardCompanyInfo"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MES OFFRES -->
+
+        <section id="offers" class="section">
+
+            <div class="card">
+
+                <h2>Mes offres de stage</h2>
+
+                <div id="offersContainer"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- AJOUTER UNE OFFRE -->
+
+        <section id="addOffer" class="section">
+
+            <div class="card">
+
+                <h2 id="offerFormTitle">Publier une nouvelle offre</h2>
+
+                <form id="offerForm">
+
+                    <input type="hidden" id="editOfferId">
+
+                    <div class="form-grid">
+
+                        <div class="form-group full">
+                            <label>Titre de l'offre *</label>
+                            <input type="text" id="offerTitle"
+                                   placeholder="Ex : Stage Développement Web" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Domaine *</label>
+                            <select id="offerDomain" required>
+                                <option value="">Choisir un domaine</option>
+                                <option>Informatique</option>
+                                <option>Développement Web</option>
+                                <option>Data Science</option>
+                                <option>Réseaux</option>
+                                <option>Marketing</option>
+                                <option>Finance</option>
+                                <option>Ressources Humaines</option>
+                                <option>Autre</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Type de stage *</label>
+                            <select id="offerType" required>
+                                <option value="">Choisir</option>
+                                <option>Stage d'initiation</option>
+                                <option>Stage d'application</option>
+                                <option>Stage de fin d'études</option>
+                                <option>Stage pré-embauche</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Ville *</label>
+                            <input type="text" id="offerCity"
+                                   placeholder="Ex : Agadir" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Durée *</label>
+                            <input type="text" id="offerDuration"
+                                   placeholder="Ex : 2 mois" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Date limite de candidature</label>
+                            <input type="date" id="offerDeadline">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Nombre de places</label>
+                            <input type="number" id="offerPlaces"
+                                   min="1" value="1">
+                        </div>
+
+                        <div class="form-group full">
+                            <label>Description *</label>
+                            <textarea id="offerDescription"
+                                      placeholder="Présentez votre offre..." required></textarea>
+                        </div>
+
+                        <div class="form-group full">
+                            <label>Compétences recherchées</label>
+                            <textarea id="offerSkills"
+                                      placeholder="Ex : HTML, CSS, JavaScript, SQL..."></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button type="submit" class="btn primary">
+                            Enregistrer l'offre
+                        </button>
+
+                        <button type="button" class="btn secondary"
+                                onclick="resetOfferForm()">
+                            Annuler
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- CANDIDATURES -->
+
+        <section id="applications" class="section">
+
+            <div class="card">
+
+                <h2>Les candidatures reçues</h2>
+
+                <div id="applicationsContainer"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROFIL ENTREPRISE -->
+
+        <section id="profile" class="section">
+
+            <div class="card">
+
+                <h2>Informations de mon entreprise</h2>
+
+                <div id="profileContainer"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script>
+
+/* ============================
+   1. CONNEXION AVEC FLASK
+============================ */
+
+const API_URL = "http://127.0.0.1:5000";
+
+const company = JSON.parse(localStorage.getItem("sfCompany"));
+
+if (!company || !company.id) {
+    alert("Veuillez vous connecter à votre compte entreprise.");
+    window.location.href = "login-entreprise.html";
+    throw new Error("Entreprise non connectée");
+}
+
+const companyId = company.id;
+
+let offers = [];
+let applications = [];
+
+
+/* ============================
+   2. OUTILS
+============================ */
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    }[char]));
+}
+
+function notify(message, type = "success") {
+    const box = document.getElementById("notification");
+
+    box.style.display = "block";
+    box.style.background = type === "error" ? "#ffe5e5" : "#e4f6e9";
+    box.style.color = type === "error" ? "#c62828" : "#218838";
+    box.textContent = message;
+
+    setTimeout(() => {
+        box.style.display = "none";
+    }, 3500);
+}
+
+async function apiRequest(url, options = {}) {
+
+    const response = await fetch(API_URL + url, options);
+
+    let result = {};
+
+    try {
+        result = await response.json();
+    } catch (_) {}
+
+    if (!response.ok) {
+        throw new Error(
+            result.message ||
+            result.error ||
+            "Une erreur est survenue."
+        );
+    }
+
+    return result;
+}
+
+
+/* ============================
+   3. CONVERSION DES DONNEES
+============================ */
+
+function normalizeOffer(o) {
+
+    return {
+        id: Number(o.id),
+        title: o.titre ?? o.title ?? "",
+        domain: o.domaine ?? o.domain ?? "",
+        type: o.type_stage ?? o.type ?? "",
+        city: o.ville ?? o.city ?? "",
+        duration: o.duree ?? o.duration ?? "",
+        deadline: o.date_limite ?? o.deadline ?? "",
+        places: o.places ?? 1,
+        description: o.description ?? "",
+        skills: o.competences ?? o.skills ?? "",
+        status: o.statut ?? o.status ?? "Active"
+    };
+
+}
+
+function normalizeApplication(a) {
+
+    const first = a.prenom ?? a.first_name ?? "";
+    const last = a.nom ?? a.last_name ?? "";
+
+    return {
+        id: Number(a.id),
+
+        studentName:
+            (a.studentName ??
+            a.nom_complet ??
+            `${first} ${last}`.trim()) || "Étudiant",
+
+        email: a.email ?? "Non renseigné",
+
+        offerTitle:
+            a.titre_offre ??
+            a.offerTitle ??
+            a.titre ??
+            "Offre",
+
+        date:
+            a.date_candidature ??
+            a.date ??
+            a.created_at ??
+            "-",
+
+        status: a.statut ?? a.status ?? "En attente",
+
+        cv: a.cv ?? a.cv_path ?? "",
+
+        letter:
+            a.lettre_motivation ??
+            a.letter ??
+            ""
+    };
+
+}
+
+
+/* ============================
+   4. INFORMATIONS ENTREPRISE
+============================ */
+
+function renderCompany() {
+
+    const name = company.name || "Entreprise";
+
+    document.getElementById("sidebarCompany").textContent = name;
+
+    document.getElementById("sidebarEmail").textContent =
+        company.email || "";
+
+    document.getElementById("companyAvatar").textContent =
+        name.charAt(0).toUpperCase();
+
+    document.getElementById("welcomeName").textContent = name;
+
+    renderProfile();
+
+}
+
+
+/* ============================
+   5. RECUPERER LES OFFRES
+============================ */
+
+async function loadOffers() {
+
+    const data = await apiRequest(
+        `/api/entreprises/${companyId}/offres`
+    );
+
+    offers = (
+        Array.isArray(data) ? data : (data.offres || [])
+    ).map(normalizeOffer);
+
+}
+
+
+/* ============================
+   6. RECUPERER LES CANDIDATURES
+============================ */
+
+async function loadApplications() {
+
+    const data = await apiRequest(
+        `/api/entreprises/${companyId}/candidatures`
+    );
+
+    applications = (
+        Array.isArray(data) ? data : (data.candidatures || [])
+    ).map(normalizeApplication);
+
+}
+
+
+/* ============================
+   7. ACTUALISER LES DONNEES
+============================ */
+
+async function refreshData() {
+
+    try {
+
+        await Promise.all([
+            loadOffers(),
+            loadApplications()
+        ]);
+
+        renderDashboard();
+        renderOffers();
+        renderApplications();
+
+    } catch (error) {
+
+        notify(error.message, "error");
+
+    }
+
+}
+
+
+/* ============================
+   8. NAVIGATION
+============================ */
+
+function showPage(page, button) {
+
+    document.querySelectorAll(".section").forEach(section => {
+        section.classList.remove("active");
+    });
+
+    document.getElementById(page).classList.add("active");
+
+    document.querySelectorAll(".menu button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    if (button) {
+        button.classList.add("active");
+    }
+
+    const titles = {
+        dashboard: "Dashboard",
+        offers: "Mes offres",
+        addOffer: "Ajouter une offre",
+        applications: "Candidatures reçues",
+        profile: "Mon entreprise"
+    };
+
+    document.getElementById("pageTitle").textContent =
+        titles[page];
+
+    if (page === "dashboard") renderDashboard();
+
+    if (page === "offers") renderOffers();
+
+    if (page === "applications") renderApplications();
+
+    if (page === "profile") renderProfile();
+
+}
+
+
+/* ============================
+   9. DASHBOARD
+============================ */
+
+function renderDashboard() {
+
+    document.getElementById("totalOffers").textContent =
+        offers.length;
+
+    document.getElementById("activeOffers").textContent =
+        offers.filter(o => o.status === "Active").length;
+
+    document.getElementById("totalApplications").textContent =
+        applications.length;
+
+    document.getElementById("pendingApplications").textContent =
+        applications.filter(
+            a => a.status === "En attente"
+        ).length;
+
+    document.getElementById("dashboardCompanyInfo").innerHTML = `
+
+        <div class="profile-info">
+
+            <div class="info-item">
+                <small>Nom de l'entreprise</small>
+                <strong>${escapeHTML(company.name)}</strong>
+            </div>
+
+            <div class="info-item">
+                <small>Secteur</small>
+                <strong>${escapeHTML(company.sector)}</strong>
+            </div>
+
+            <div class="info-item">
+                <small>Ville</small>
+                <strong>${escapeHTML(company.city)}</strong>
+            </div>
+
+            <div class="info-item">
+                <small>Email</small>
+                <strong>${escapeHTML(company.email)}</strong>
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+/* ============================
+   10. PREPARER LES DONNEES OFFRE
+============================ */
+
+function getOfferFormData() {
+
+    return {
+
+        id_entreprise: companyId,
+
+        titre: document.getElementById("offerTitle").value.trim(),
+
+        domaine: document.getElementById("offerDomain").value,
+
+        type_stage: document.getElementById("offerType").value,
+
+        ville: document.getElementById("offerCity").value.trim(),
+
+        duree: document.getElementById("offerDuration").value.trim(),
+
+        date_limite:
+            document.getElementById("offerDeadline").value || null,
+
+        places:
+            Number(document.getElementById("offerPlaces").value) || 1,
+
+        description:
+            document.getElementById("offerDescription").value.trim(),
+
+        competences:
+            document.getElementById("offerSkills").value.trim()
+
+    };
+
+}
+
+
+/* ============================
+   11. AJOUTER / MODIFIER OFFRE
+============================ */
+
+document.getElementById("offerForm").addEventListener(
+    "submit",
+    async function(e) {
+
+        e.preventDefault();
+
+        const editId =
+            document.getElementById("editOfferId").value;
+
+        const data = getOfferFormData();
+
+        try {
+
+            if (editId) {
+
+                await apiRequest(`/api/offres/${editId}`, {
+
+                    method: "PUT",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify(data)
+
+                });
+
+                notify("Offre modifiée avec succès !");
+
+            } else {
+
+                await apiRequest("/api/offres", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify(data)
+
+                });
+
+                notify("Votre offre a été publiée avec succès !");
+
+            }
+
+            resetOfferForm();
+
+            await loadOffers();
+
+            renderDashboard();
+
+            showPage(
+                "offers",
+                document.querySelectorAll(".menu button")[1]
+            );
+
+        } catch (error) {
+
+            notify(error.message, "error");
+
+        }
+
+    }
+);
+
+
+/* ============================
+   12. AFFICHER LES OFFRES
+============================ */
+
+function renderOffers() {
+
+    const container =
+        document.getElementById("offersContainer");
+
+    if (!offers.length) {
+
+        container.innerHTML = `
+            <div class="empty">
+                Vous n'avez pas encore publié d'offre.
+            </div>
+        `;
+
+        return;
+
+    }
+
+    container.innerHTML = `
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Titre</th>
+                        <th>Domaine</th>
+                        <th>Ville</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    ${offers.map(offer => `
+
+                        <tr>
+
+                            <td>${escapeHTML(offer.title)}</td>
+
+                            <td>${escapeHTML(offer.domain)}</td>
+
+                            <td>${escapeHTML(offer.city)}</td>
+
+                            <td>
+
+                                <span class="badge ${
+                                    offer.status === "Active"
+                                    ? "accepted"
+                                    : "refused"
+                                }">
+
+                                    ${escapeHTML(offer.status)}
+
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <button class="btn secondary"
+                                    onclick="editOffer(${offer.id})">
+                                    Modifier
+                                </button>
+
+                                <button class="btn warning"
+                                    onclick="toggleOffer(${offer.id})">
+
+                                    ${offer.status === "Active"
+                                        ? "Fermer"
+                                        : "Activer"}
+
+                                </button>
+
+                                <button class="btn danger"
+                                    onclick="deleteOffer(${offer.id})">
+                                    Supprimer
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                    `).join("")}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    `;
+
+}
+
+
+/* ============================
+   13. MODIFIER UNE OFFRE
+============================ */
+
+function editOffer(id) {
+
+    const offer = offers.find(
+        o => o.id === Number(id)
+    );
+
+    if (!offer) return;
+
+    document.getElementById("editOfferId").value =
+        offer.id;
+
+    document.getElementById("offerTitle").value =
+        offer.title;
+
+    document.getElementById("offerDomain").value =
+        offer.domain;
+
+    document.getElementById("offerType").value =
+        offer.type;
+
+    document.getElementById("offerCity").value =
+        offer.city;
+
+    document.getElementById("offerDuration").value =
+        offer.duration;
+
+    document.getElementById("offerDeadline").value =
+        offer.deadline || "";
+
+    document.getElementById("offerPlaces").value =
+        offer.places || 1;
+
+    document.getElementById("offerDescription").value =
+        offer.description;
+
+    document.getElementById("offerSkills").value =
+        offer.skills || "";
+
+    document.getElementById("offerFormTitle").textContent =
+        "Modifier l'offre";
+
+    showPage(
+        "addOffer",
+        document.querySelectorAll(".menu button")[2]
+    );
+
+}
+
+
+/* ============================
+   14. FERMER / ACTIVER OFFRE
+============================ */
+
+async function toggleOffer(id) {
+
+    const offer = offers.find(
+        o => o.id === Number(id)
+    );
+
+    if (!offer) return;
+
+    const newStatus =
+        offer.status === "Active" ? "Fermée" : "Active";
+
+    try {
+
+        await apiRequest(`/api/offres/${id}/statut`, {
+
+            method: "PATCH",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                id_entreprise: companyId,
+                statut: newStatus
+            })
+
+        });
+
+        await loadOffers();
+
+        renderOffers();
+        renderDashboard();
+
+        notify("Statut de l'offre modifié.");
+
+    } catch (error) {
+
+        notify(error.message, "error");
+
+    }
+
+}
+
+
+/* ============================
+   15. SUPPRIMER OFFRE
+============================ */
+
+async function deleteOffer(id) {
+
+    if (!confirm("Voulez-vous vraiment supprimer cette offre ?")) {
+        return;
+    }
+
+    try {
+
+        await apiRequest(
+            `/api/offres/${id}?id_entreprise=${companyId}`,
+            { method: "DELETE" }
+        );
+
+        await loadOffers();
+
+        renderOffers();
+        renderDashboard();
+
+        notify("Offre supprimée.");
+
+    } catch (error) {
+
+        notify(error.message, "error");
+
+    }
+
+}
+
+
+/* ============================
+   16. REINITIALISER FORMULAIRE
+============================ */
+
+function resetOfferForm() {
+
+    document.getElementById("offerForm").reset();
+
+    document.getElementById("editOfferId").value = "";
+
+    document.getElementById("offerFormTitle").textContent =
+        "Publier une nouvelle offre";
+
+}
+
+
+/* ============================
+   17. AFFICHER CANDIDATURES
+============================ */
+
+function renderApplications() {
+
+    const container =
+        document.getElementById("applicationsContainer");
+
+    if (!applications.length) {
+
+        container.innerHTML = `
+            <div class="empty">
+                Aucune candidature reçue pour le moment.
+            </div>
+        `;
+
+        return;
+
+    }
+
+    container.innerHTML = `
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Étudiant</th>
+                        <th>Email</th>
+                        <th>Offre</th>
+                        <th>Date</th>
+                        <th>CV</th>
+                        <th>Lettre</th>
+                        <th>Statut</th>
+                        <th>Décision</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    ${applications.map(app => `
+
+                        <tr>
+
+                            <td>${escapeHTML(app.studentName)}</td>
+
+                            <td>${escapeHTML(app.email)}</td>
+
+                            <td>${escapeHTML(app.offerTitle)}</td>
+
+                            <td>${escapeHTML(app.date)}</td>
+
+                            <td>
+                                ${app.cv
+                                    ? `<a href="${API_URL}/uploads/${encodeURIComponent(app.cv.split(/[\\/]/).pop())}"
+                                        target="_blank" rel="noopener">Voir CV</a>`
+                                    : "-"
+                                }
+                            </td>
+
+                            <td>
+                                ${app.letter
+                                    ? `<a href="${API_URL}/uploads/${encodeURIComponent(app.letter.split(/[\\/]/).pop())}"
+                                        target="_blank" rel="noopener">Voir lettre</a>`
+                                    : "-"
+                                }
+                            </td>
+
+                            <td>
+
+                                <span class="badge ${
+                                    app.status === "Acceptée"
+                                    ? "accepted"
+                                    : app.status === "Refusée"
+                                    ? "refused"
+                                    : "pending"
+                                }">
+
+                                    ${escapeHTML(app.status)}
+
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <button class="btn success"
+                                    onclick="updateApplication(${app.id},'Acceptée')">
+                                    Accepter
+                                </button>
+
+                                <button class="btn danger"
+                                    onclick="updateApplication(${app.id},'Refusée')">
+                                    Refuser
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                    `).join("")}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    `;
+
+}
+
+
+/* ============================
+   18. ACCEPTER / REFUSER
+============================ */
+
+async function updateApplication(id, status) {
+
+    try {
+
+        await apiRequest(
+            `/api/candidatures/${id}/statut`,
+            {
+
+                method: "PATCH",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    id_entreprise: companyId,
+                    statut: status
+                })
+
+            }
+        );
+
+        await loadApplications();
+
+        renderApplications();
+        renderDashboard();
+
+        notify("Décision enregistrée : " + status);
+
+    } catch (error) {
+
+        notify(error.message, "error");
+
+    }
+
+}
+
+
+/* ============================
+   19. PROFIL ENTREPRISE
+============================ */
+
+function renderProfile() {
+
+    const container =
+        document.getElementById("profileContainer");
+
+    container.innerHTML = `
+
+        <div class="profile-info">
+
+            <div class="info-item">
+                <small>Nom de l'entreprise</small>
+                <strong>${escapeHTML(company.name)}</strong>
+            </div>
+
+            <div class="info-item">
+                <small>Secteur d'activité</small>
+                <strong>${escapeHTML(company.sector)}</strong>
+            </div>
+
+            <div class="info-item">
+                <small>Responsable</small>
+                <strong>${escapeHTML(company.manager)}</strong>
+            </div>
+
+            <div class="info-item">
+                <small>Email professionnel</small>
+                <strong>${escapeHTML(company.email)}</strong>
+            </div>
+
+            <div class="info-item">
+                <small>Téléphone</small>
+                <strong>${escapeHTML(company.phone)}</strong>
+            </div>
+
+            <div class="info-item">
+                <small>Ville</small>
+                <strong>${escapeHTML(company.city)}</strong>
+            </div>
+
+            <div class="info-item">
+                <small>Adresse</small>
+                <strong>${escapeHTML(company.address || "Non renseignée")}</strong>
+            </div>
+
+            <div class="info-item">
+                <small>Description</small>
+                <strong>${escapeHTML(company.description || "Non renseignée")}</strong>
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+/* ============================
+   20. DECONNEXION
+============================ */
+
+function logout() {
+
+    if (!confirm("Voulez-vous vraiment vous déconnecter ?")) {
+        return;
+    }
+
+    localStorage.removeItem("sfCompany");
+
+    window.location.href = "login-entreprise.html";
+
+}
+
+
+/* ============================
+   21. INITIALISATION
+============================ */
+
+renderCompany();
+
+refreshData();
+
+</script>
+
+</body>
+</html>

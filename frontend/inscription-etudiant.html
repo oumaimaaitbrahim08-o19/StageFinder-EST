@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inscription Étudiant | StageFinder EST</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #f3f0fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    background: white;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+
+.logo {
+    text-align: center;
+    color: #7041a6;
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+h2 {
+    color: #573080;
+    margin-bottom: 8px;
+}
+
+.description {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 17px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ded5eb;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: #8858b9;
+    box-shadow: 0 0 0 2px rgba(136,88,185,0.1);
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    background: #7041a6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #593184;
+}
+
+.message {
+    display: none;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 22px;
+    color: #666;
+    font-size: 14px;
+}
+
+.login-link a {
+    color: #7041a6;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.back {
+    display: block;
+    text-align: center;
+    margin-top: 18px;
+    color: #777;
+    font-size: 13px;
+    text-decoration: none;
+}
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 75px;
+}
+
+.show-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    color: #7041a6;
+    cursor: pointer;
+    font-size: 12px;
+    width: auto;
+    padding: 0;
+    margin: 0;
+}
+
+.show-password:hover {
+    background: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">StageFinder EST</div>
+    <p class="subtitle">La plateforme de stages pour les étudiants</p>
+
+    <h2>Créer un compte étudiant</h2>
+    <p class="description">
+        Inscrivez-vous pour consulter les offres et suivre vos candidatures.
+    </p>
+
+    <form id="registerForm">
+
+        <div class="form-group">
+            <label>Nom *</label>
+            <input type="text" id="nom" placeholder="votre nom...." required>
+        </div>
+
+        <div class="form-group">
+            <label>Prénom *</label>
+            <input type="text" id="prenom" placeholder="votre prenom..." required>
+        </div>
+
+        <div class="form-group">
+            <label>Email *</label>
+            <input type="email" id="email" placeholder="contact@gmail.ma" required>
+        </div>
+
+       <div class="form-group">
+    <label>Mot de passe *</label>
+
+    <div class="password-box">
+        <input type="password" id="password" placeholder="Minimum 8 caractères" minlength="8" required>
+        <button type="button" class="show-password"
+                onclick="togglePassword('password', this)">
+            Afficher
+        </button>
+    </div>
+</div>
+
+<div class="form-group">
+    <label>Confirmer le mot de passe *</label>
+
+    <div class="password-box">
+        <input type="password" id="confirmPassword" placeholder="Confirmer le mot de passe" required>
+        <button type="button" class="show-password"
+                onclick="togglePassword('confirmPassword', this)">
+            Afficher
+        </button>
+    </div>
+</div>
+
+        <div class="message" id="message"></div>
+
+        <button type="submit" id="registerButton">
+            Créer mon compte
+        </button>
+
+    </form>
+
+    <div class="login-link">
+        Vous avez déjà un compte ?
+        <a href="login.html">Se connecter</a>
+    </div>
+
+    <a href="accueil.html" class="back">← Retour à l'accueil</a>
+
+</div>
+
+<script>
+function togglePassword(inputId, button) {
+    const input = document.getElementById(inputId);
+
+    if (input.type === "password") {
+        input.type = "text";
+        button.textContent = "Cacher";
+    } else {
+        input.type = "password";
+        button.textContent = "Afficher";
+    }
+}
+document.getElementById("registerForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const nom = document.getElementById("nom").value.trim();
+    const prenom = document.getElementById("prenom").value.trim();
+    const email = document.getElementById("email").value.trim().toLowerCase();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    const message = document.getElementById("message");
+    const button = document.getElementById("registerButton");
+
+    message.style.display = "block";
+
+    if (password !== confirmPassword) {
+        message.style.background = "#ffe5e5";
+        message.style.color = "#c62828";
+        message.textContent = "Les mots de passe ne correspondent pas.";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Inscription en cours...";
+
+    try {
+        const response = await fetch("http://127.0.0.1:5000/api/etudiants/register", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                nom: nom,
+                prenom: prenom,
+                email: email,
+                password: password
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Erreur lors de l'inscription.");
+        }
+
+        message.style.background = "#e5f7eb";
+        message.style.color = "#218838";
+        message.textContent = "Inscription réussie ! Redirection vers la connexion...";
+
+        setTimeout(() => {
+            window.location.href = "login.html";
+        }, 1500);
+
+    } catch (error) {
+        message.style.background = "#ffe5e5";
+        message.style.color = "#c62828";
+        message.textContent = error.message;
+    } finally {
+        button.disabled = false;
+        button.textContent = "Créer mon compte";
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choisir votre inscription | StageFinder EST</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #f3f0fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.container {
+    width: 100%;
+    max-width: 850px;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+.logo {
+    color: #7041a6;
+    font-size: 27px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+h1 {
+    color: #493064;
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 35px;
+    line-height: 1.6;
+}
+
+.choices {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.choice {
+    border: 1px solid #e5d9f1;
+    border-radius: 15px;
+    padding: 30px 20px;
+    transition: 0.3s;
+}
+
+.choice:hover {
+    transform: translateY(-5px);
+    border-color: #8858b9;
+    box-shadow: 0 8px 20px rgba(112,65,166,0.12);
+}
+
+.emoji {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.choice h2 {
+    color: #573080;
+    margin-bottom: 12px;
+}
+
+.choice p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 45px;
+    margin-bottom: 22px;
+}
+
+.choice a {
+    display: block;
+    text-decoration: none;
+    background: #7041a6;
+    color: white;
+    padding: 13px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.choice a:hover {
+    background: #593184;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 30px;
+    color: #7041a6;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+@media(max-width: 600px) {
+    .container {
+        padding: 25px 18px;
+    }
+
+    .choices {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">StageFinder EST</div>
+
+    <h1>Créer votre compte</h1>
+
+    <p class="subtitle">
+        Choisissez votre type de compte pour rejoindre notre plateforme.
+    </p>
+
+    <div class="choices">
+
+        <div class="choice">
+            <div class="emoji">🎓</div>
+            <h2>Étudiant</h2>
+            <p>
+                Créez votre compte pour consulter les offres
+                de stage et envoyer vos candidatures.
+            </p>
+            <a href="inscription-etudiant.html">
+                S'inscrire comme étudiant
+            </a>
+        </div>
+
+        <div class="choice">
+            <div class="emoji">🏢</div>
+            <h2>Entreprise</h2>
+            <p>
+                Créez votre compte entreprise pour publier
+                des offres et gérer les candidatures.
+            </p>
+            <a href="inscription.html">
+                S'inscrire comme entreprise
+            </a>
+        </div>
+
+    </div>
+
+    <a href="accueil.html" class="back">
+        ← Retour à l'accueil
+    </a>
+
+</div>
+
+</body>
+</html>
