@@ -36,7 +36,7 @@ init_db()
 
 @app.route("/")
 def accueil():
-    return send_from_directory(FRONTEND_FOLDER, "offr.html")
+    return send_from_directory(FRONTEND_FOLDER, "accueil.html")
 
 
 # ==============================
